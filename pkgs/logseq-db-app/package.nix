@@ -120,7 +120,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    rm -r static/{db-worker-node.js{,.map},mobile,windows,electron-builder.yml,entitlements.plist,forge.config.test.js,package.json,pnpm-lock.yaml}
+    rm -r static/{db-worker-node.js{,.map},mobile,windows,electron-builder.yml,entitlements.plist,package.json,pnpm-lock.yaml}
     cp -r static $out
 
     runHook postInstall
