@@ -36,13 +36,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "logseq-db-sync";
-  version = "0-unstable-2026-10-01";
+  version = "0-unstable-2026-12-01";
 
   src = fetchFromGitHub {
     owner = "logseq";
     repo = "logseq";
-    rev = "22263c36204c86949df6cb4bfa278be0aa215353";
-    hash = "sha256-ndyA81tmSS59SC2cKv4uUWc8YxhTdw09ctxrjVFNqZY=";
+    rev = "f082a8891c9b0701ea54cd89818db192f9516c37";
+    hash = "sha256-jrPDRDj4cWWjwZcQycyXr01n85AV2G069Aly/tslGZc=";
   };
 
   # deps.edn pulls in ../common, ../db, ../outliner, ../graph-parser and
@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
       ;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-XUbWCj1SOtWw3Og/0eqOG82Xlj8j98oVKT19x7DbhV0=";
+    hash = "sha256-Wbh/qGFyy1ohPMIEIdpH/YYJO33w4BpmAaGoqRzcS2c=";
   };
 
   # Maven artifacts and git deps resolved by `clojure -P -M:cljs`.
