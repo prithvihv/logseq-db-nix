@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     inherit pnpm;
     fetcherVersion = 4;
-    hash = "sha256-W0VpA+Q2RpN3jEyq8JEhGhZOVEXmnNRABkXqZasjxnc=";
+    hash = "sha256-gf8IOPw3Uyiv4DLdJC+z3WLEi8nWC9wjwTBOVicUsdA=";
   };
 
   # Maven artifacts and git deps resolved by `clojure -P -M:cljs`.
@@ -120,7 +120,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    rm -r static/{db-worker-node.js{,.map},mobile,windows,electron-builder.yml,entitlements.plist,forge.config.test.js,package.json,pnpm-lock.yaml}
+    rm -r static/{db-worker-node.js{,.map},mobile,windows,electron-builder.yml,entitlements.plist,package.json,pnpm-lock.yaml}
     cp -r static $out
 
     runHook postInstall
