@@ -36,13 +36,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "logseq-db-sync";
-  version = "0-unstable-2026-12-01";
+  version = "0-unstable-2026-12-03";
 
   src = fetchFromGitHub {
     owner = "logseq";
     repo = "logseq";
-    rev = "f082a8891c9b0701ea54cd89818db192f9516c37";
-    hash = "sha256-jrPDRDj4cWWjwZcQycyXr01n85AV2G069Aly/tslGZc=";
+    rev = "29435cb47bad40584a07b7757d0e3cdfd25246cc";
+    hash = "sha256-9t31sYR2Y+fFhB+0pZCX4jZouWldR8rXw2y/grCcFIg=";
   };
 
   # deps.edn pulls in ../common, ../db, ../outliner, ../graph-parser and
@@ -117,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     outputHashMode = "recursive";
     outputHashAlgo = "sha256";
-    outputHash = "sha256-P7cL9QAwP/zl8cdgtQy4HuGTWlOj7Nceyyi9KsBhosY=";
+    outputHash = "sha256-yVb6x06SapEmJSZU5V5P0+Kwwk1xo4KXhDF2YrGlteM=";
   };
 
   strictDeps = true;
