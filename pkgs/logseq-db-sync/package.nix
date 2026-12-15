@@ -3,7 +3,6 @@
   stdenv,
   stdenvNoCC,
   callPackage,
-  fetchFromGitHub,
   fetchzip,
   nodejs_24,
   pnpm_10,
@@ -20,6 +19,7 @@
 }:
 
 let
+  logseq = callPackage ../logseq-sources.nix { };
   nodejs = nodejs_24;
   # Since 24.19.0, node_object_wrap.h removes a cleanup hook in ObjectWrap's
   # destructor without the runtime support that needs, so better-sqlite3
@@ -36,14 +36,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "logseq-db-sync";
-  version = "0-unstable-2026-12-03";
-
-  src = fetchFromGitHub {
-    owner = "logseq";
-    repo = "logseq";
-    rev = "29435cb47bad40584a07b7757d0e3cdfd25246cc";
-    hash = "sha256-9t31sYR2Y+fFhB+0pZCX4jZouWldR8rXw2y/grCcFIg=";
-  };
+  inherit (logseq) version src;
 
   # deps.edn pulls in ../common, ../db, ../outliner, ../graph-parser and
   # ../../resources, so the whole checkout is unpacked.

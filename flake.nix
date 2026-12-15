@@ -16,7 +16,7 @@
     {
       packages = forAllSystems (pkgs: rec {
         logseq-db-sync = pkgs.callPackage ./pkgs/logseq-db-sync/package.nix { };
-        logseq-db-app = pkgs.callPackage ./pkgs/logseq-db-app/package.nix { inherit logseq-db-sync; };
+        logseq-db-app = pkgs.callPackage ./pkgs/logseq-db-app/package.nix { };
         logseq-db-gate = pkgs.callPackage ./pkgs/logseq-db-gate/package.nix { };
         default = logseq-db-sync;
       });

@@ -9,19 +9,18 @@
   jdk21_headless,
   git,
   cacert,
-  logseq-db-sync,
+  callPackage,
 }:
 
 let
+  logseq = callPackage ../logseq-sources.nix { };
   nodejs = nodejs_24;
   pnpm = pnpm_10;
   clojure' = clojure.override { jdk = jdk21_headless; };
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "logseq-db-app";
-  # The sync protocol changes in lockstep on both sides, so the client is
-  # built from the same checkout as the server.
-  inherit (logseq-db-sync) version src;
+  inherit (logseq) version src;
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
