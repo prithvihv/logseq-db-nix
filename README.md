@@ -15,9 +15,9 @@ app. (An older PR for a web-app module,
 [NixOS/nixpkgs#273532](https://github.com/NixOS/nixpkgs/pull/273532), has been
 open since 2023.) This flake fills the gap until something lands upstream.
 
-Unfortunately, this logseq-db is quite unstable and will probably lose your writes. 
-The team released logseq-db in July 2026, and then decided to abandon this for a Ocaml rewrite. 
-So use at your own risk :sad 
+Unfortunately, logseq-db is quite unstable and will probably lose your writes. 
+The team released logseq-db in July 2026, and then decided to abandon the project for an OCaml rewrite. 
+So use at your own risk :sad This will never likely be stable upstream, until the OCaml is out.
 
 ## NixOS
 
